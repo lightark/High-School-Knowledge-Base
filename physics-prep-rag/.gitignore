@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+.venv/
+output/
+ocr_cache/
+index/
+*.sqlite3

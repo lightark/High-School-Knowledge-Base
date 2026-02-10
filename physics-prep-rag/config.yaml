@@ -1,0 +1,51 @@
+# Project config (edit as needed)
+project:
+  name: "physics-prep-rag"
+  created_at: "2026-02-05T00:02:02"
+
+# Online LLM provider (choose ONE provider and fill in)
+llm:
+  provider: "aliyun"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  api_key_env: "DASHSCOPE_API_KEY"
+  model: "qwen-plus"
+  temperature: 0.2
+  timeout_seconds: 60
+
+
+# Embeddings
+# NOTE: You can start with online embeddings (or later switch to local embeddings if desired).
+embeddings:
+  provider: "huggingface_local"
+  model: "/Users/chunkitleung/Desktop/Learning/code/Teaching_Assistant/physics-prep-rag/.hf_cache/BAAI/bge-small-zh-v1.5"
+  cache_dir: ".hf_cache"
+
+
+# Chroma vector store
+vector_store:
+  type: "chroma"
+  persist_dir: "index"
+  collection: "teaching_docs"
+
+# Ingestion / parsing
+parsing:
+  # PDF: prefer text extraction; fall back to OCR if page has too little text
+  pdf_min_text_chars_for_no_ocr: 80
+
+  # OCR settings (PNG + scanned PDF pages)
+  ocr:
+    enabled: true
+    engine: "tesseract"  # tesseract
+    language: "chi_sim+eng"
+    dpi: 300
+
+# Chunking (tune later)
+chunking:
+  strategy: "hybrid"     # hybrid | by_heading | by_page | fixed
+  max_chars: 1800
+  overlap_chars: 200
+
+# SQLite placeholder (reserved for future student analytics)
+sqlite:
+  enabled: true
+  path: "db/teacher_assistant.sqlite3"
