@@ -1,4 +1,5 @@
 # 来源：assets/pdf/高中物理课前预习重点难点.pdf
+<!-- category: Physics -->
 
 ## PDF · page=1 · OCR
 

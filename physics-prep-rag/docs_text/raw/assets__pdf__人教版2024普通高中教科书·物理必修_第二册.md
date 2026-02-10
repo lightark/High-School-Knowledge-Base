@@ -1,4 +1,5 @@
 # 来源：assets/pdf/人教版2024普通高中教科书·物理必修 第二册.pdf
+<!-- category: Physics -->
 
 ## PDF · page=1
 
